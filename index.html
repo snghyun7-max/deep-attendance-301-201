@@ -87,9 +87,9 @@ input,select,textarea{border:1.5px solid #c5d2e0;border-radius:7px;padding:7px 1
 
 .sections-row{display:flex;gap:28px;align-items:flex-start}
 .section{display:flex;flex-direction:column}
-.sections-row{padding:50px 40px 50px;gap:62px}
-.section.sec-secL{transform:rotate(-14deg);transform-origin:center}
-.section.sec-secR{transform:rotate(14deg);transform-origin:center}
+.sections-row{padding:50px 36px 50px;gap:34px;justify-content:center}
+.section.sec-secL{transform:rotate(-11deg);transform-origin:center}
+.section.sec-secR{transform:rotate(11deg);transform-origin:center}
 .desk-row{display:flex;gap:4px;margin-bottom:10px;align-items:center}
 
 .seat{width:62px;height:40px;border-radius:7px;border:1.5px solid #c8d6e8;background:#eef3fa;display:flex;align-items:center;justify-content:center;font-size:12.5px;font-weight:600;cursor:pointer;user-select:none;transition:background .16s,border-color .16s,transform .16s;overflow:hidden}
@@ -181,7 +181,7 @@ input,select,textarea{border:1.5px solid #c5d2e0;border-radius:7px;padding:7px 1
 // row0 = 칠판에 가장 가까운 줄 (관리자 화면은 칠판이 아래, 학생 화면은 위)
 const LAYOUT = [
   { id:'secL', rows:Array.from({length:8},()=>({t:'desk',n:4})) },
-  { id:'secC', rows:Array.from({length:8},()=>({t:'desk',n:4})) },
+  { id:'secC', rows:[{t:'ghost',n:4}, ...Array.from({length:8},()=>({t:'desk',n:4}))] },  // row0=칠판쪽 빈 줄(중앙을 한 줄 뒤로)
   { id:'secR', rows:Array.from({length:8},()=>({t:'desk',n:4})) },
 ];
 // 문: 관리자 화면 오른쪽 아래(칠판 쪽), 학생 화면 왼쪽 위(칠판 쪽)
@@ -495,7 +495,7 @@ function buildChartHTML() {
   const board = `<div class="board-bar">\u25b2 &nbsp;&nbsp;&nbsp; \ucca0 \ud310 &nbsp;&nbsp;&nbsp; \u25b2</div>`;
   const back  = `<div class="back-bar">\ub4a4 \ucabd</div>`;
 
-  let sectionsHTML = `<div class="sections-row">`;
+  let sectionsHTML = `<div class="sections-row" style="align-items:${isAdmin?'flex-end':'flex-start'}">`;
   if (!isAdmin) sectionsHTML += buildDoorCol(); // 학생: 맨 왼쪽(앞에 추가 아니라 뒤)
 
   secs.forEach(sec => {
