@@ -181,7 +181,7 @@ input,select,textarea{border:1.5px solid #c5d2e0;border-radius:7px;padding:7px 1
 // row0 = 칠판에 가장 가까운 줄 (관리자 화면은 칠판이 아래, 학생 화면은 위)
 const LAYOUT = [
   { id:'secL', rows:Array.from({length:8},()=>({t:'desk',n:4})) },
-  { id:'secC', rows:[{t:'ghost',n:4}, ...Array.from({length:9},()=>({t:'desk',n:4}))] },  // row0=칠판쪽 빈 줄(중앙을 한 줄 뒤로)
+  { id:'secC', rows:Array.from({length:9},()=>({t:'desk',n:4})) },  // 중앙 9줄, 칠판에 붙음
   { id:'secR', rows:Array.from({length:8},()=>({t:'desk',n:4})) },
 ];
 // 문: 관리자 화면 오른쪽 아래(칠판 쪽), 학생 화면 왼쪽 위(칠판 쪽)
