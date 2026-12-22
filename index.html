@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AI입문 출석 좌석 시스템 — 301동 201호</title>
+<title>인공신경망/딥러닝 출석 좌석 시스템 — 301동 201호</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:'Pretendard','Apple SD Gothic Neo','Segoe UI',sans-serif;background:#ffffff;color:#2c3e50;min-height:100vh;letter-spacing:-0.01em}
@@ -138,11 +138,11 @@ input,select,textarea{border:1.5px solid #c5d2e0;border-radius:7px;padding:7px 1
 
 <div id="header">
   <div class="header-left">
-    <h1>📋 AI입문 좌석 출석</h1>
+    <h1>📋 인공신경망/딥러닝 좌석 출석</h1>
     <span class="badge" id="mode-badge">🎓 학생</span>
   </div>
   <div class="header-center" id="header-center">
-    AI입문 &nbsp;|&nbsp; 로딩 중...<br>
+    인공신경망/딥러닝 &nbsp;|&nbsp; 로딩 중...<br>
     <span>301동 201호 &nbsp;|&nbsp; 12:00 – 14:50</span>
   </div>
   <div></div>
@@ -181,7 +181,7 @@ input,select,textarea{border:1.5px solid #c5d2e0;border-radius:7px;padding:7px 1
 // row0 = 칠판에 가장 가까운 줄 (관리자 화면은 칠판이 아래, 학생 화면은 위)
 const LAYOUT = [
   { id:'secL', rows:Array.from({length:8},()=>({t:'desk',n:4})) },
-  { id:'secC', rows:[{t:'ghost',n:4}, ...Array.from({length:8},()=>({t:'desk',n:4}))] },  // row0=칠판쪽 빈 줄(중앙을 한 줄 뒤로)
+  { id:'secC', rows:[{t:'ghost',n:4}, ...Array.from({length:9},()=>({t:'desk',n:4}))] },  // row0=칠판쪽 빈 줄(중앙을 한 줄 뒤로)
   { id:'secR', rows:Array.from({length:8},()=>({t:'desk',n:4})) },
 ];
 // 문: 관리자 화면 오른쪽 아래(칠판 쪽), 학생 화면 왼쪽 위(칠판 쪽)
@@ -328,9 +328,9 @@ window.addEventListener('DOMContentLoaded', () => {
   const hEl = document.getElementById('header-center');
   if (hEl) {
     if (sessInfo) {
-      hEl.innerHTML = `AI입문 &nbsp;|&nbsp; ${sessInfo.n}회차 &nbsp;|&nbsp; ${sessInfo.date} (${sessInfo.day})<br><span>301동 201호 &nbsp;|&nbsp; 12:00 – 14:50</span>`;
+      hEl.innerHTML = `인공신경망/딥러닝 &nbsp;|&nbsp; ${sessInfo.n}회차 &nbsp;|&nbsp; ${sessInfo.date} (${sessInfo.day})<br><span>301동 201호 &nbsp;|&nbsp; 12:00 – 14:50</span>`;
     } else {
-      hEl.innerHTML = `AI입문 &nbsp;|&nbsp; ${sessionId}<br><span>301동 201호 &nbsp;|&nbsp; 12:00 – 14:50</span>`;
+      hEl.innerHTML = `인공신경망/딥러닝 &nbsp;|&nbsp; ${sessionId}<br><span>301동 201호 &nbsp;|&nbsp; 12:00 – 14:50</span>`;
     }
   }
   // URL 파라미터에 따라 초기 버튼 active 상태 동기화
@@ -777,7 +777,7 @@ async function exportAllCSV(){
   });
   const a=document.createElement('a');
   a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
-  a.download=`AI입문_계절학기_전체출결_${new Date().toISOString().slice(0,10)}.csv`;
+  a.download=`딥러닝_계절학기_전체출결_${new Date().toISOString().slice(0,10)}.csv`;
   a.click();toast(`📊 전체 ${activeSessions.length}회차 CSV 저장!`);
 }
 
@@ -794,7 +794,7 @@ function exportCSV(){
   });
   const a=document.createElement('a');
   a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
-  a.download=`AI입문_출결_${sessionId}.csv`;
+  a.download=`딥러닝_출결_${sessionId}.csv`;
   a.click();toast('📥 CSV 저장!');
 }
 
